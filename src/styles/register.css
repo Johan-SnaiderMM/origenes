@@ -1,0 +1,181 @@
+/* ============================================================
+   📝 Register — Estilos de Registro Premium
+   ============================================================ */
+
+.register-view {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.register-card {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    /* Más ancho para layout de 2 columnas */
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 2rem;
+    padding: 2.5rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    text-align: center;
+}
+
+.register-card__logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #1b5e20;
+    margin-bottom: 0.25rem;
+}
+
+.register-card__subtitle {
+    font-size: 1rem;
+    color: #4e342e;
+    margin-bottom: 2rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.register-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    text-align: left;
+}
+
+.register-form__full {
+    grid-column: span 2;
+}
+
+.register-error {
+    grid-column: span 2;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.register-form label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #1b5e20;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-left: 0.25rem;
+    margin-bottom: 0.4rem;
+    display: block;
+}
+
+.register-form select,
+.register-form input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 0.75rem;
+    border: 2px solid #e8f5e9;
+    background: white;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.register-form select:focus,
+.register-form input:focus {
+    border-color: #1b5e20;
+    box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.05);
+}
+
+.register-footer {
+    grid-column: span 2;
+    margin-top: 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.register-footer__link {
+    color: #5d4037;
+    /* Marrón para "Ya tengo una cuenta" */
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.register-footer__link strong {
+    color: #1b5e20;
+    /* Verde para "Iniciar sesión" */
+    text-decoration: underline;
+    margin-left: 0.3rem;
+}
+
+.register-footer__link:hover {
+    opacity: 0.8;
+}
+
+/* ═══════════════════════════════════════════════════════
+   🌙 DARK MODE OVERRIDES
+   ═══════════════════════════════════════════════════════ */
+
+.dark .register-card {
+    background: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-color: rgba(255,255,255,0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+.dark .register-card__logo { color: #f59e0b; }
+.dark .register-card__subtitle { color: #94a3b8; }
+
+.dark .register-form label { color: #d1d5db; }
+.dark .register-form select,
+.dark .register-form input {
+    background: rgba(0,0,0,0.25);
+    border-color: rgba(255,255,255,0.12);
+    color: #f1f5f9;
+}
+.dark .register-form select:focus,
+.dark .register-form input:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+}
+
+.dark .register-error {
+    background: rgba(127,29,29,0.4); color: #fca5a5;
+    border-color: rgba(239,68,68,0.3);
+}
+
+.dark .register-footer__link { color: #94a3b8; }
+.dark .register-footer__link strong { color: #f59e0b; }
+
+/* 📱 Responsive */
+@media (max-width: 640px) {
+    .register-card {
+        padding: 2rem 1.25rem;
+    }
+
+    .register-form {
+        grid-template-columns: 1fr;
+    }
+
+    .register-form__full {
+        grid-column: span 1;
+    }
+
+    .register-error {
+        grid-column: span 1;
+    }
+
+    .register-footer {
+        grid-column: span 1;
+    }
+}

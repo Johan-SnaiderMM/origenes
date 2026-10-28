@@ -1,0 +1,37 @@
+/* Estilo único para footers en todo el sitio */
+.premium-footer {
+    width: 100%;
+    padding: 2rem 1.5rem;
+    margin-top: auto;
+    text-align: center;
+    background: transparent;
+    position: relative;
+    flex-shrink: 0; /* Evita que flexbox aplaste el footer */
+}
+
+.premium-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #1b5e20, transparent);
+    opacity: 0.2;
+}
+
+.premium-footer__text {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1b5e20;
+    opacity: 0.6;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.premium-footer__brand {
+    color: #1b5e20;
+    font-weight: 800;
+}

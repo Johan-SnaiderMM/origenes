@@ -1,0 +1,91 @@
+/* ============================================================
+   🎭 GroupReactions — Reacciones flotantes y barra de emojis
+   ============================================================ */
+
+/* ── Floating bubbles container ── */
+.group-reactions__floating {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    overflow: hidden;
+}
+
+.group-reactions__bubble {
+    position: absolute;
+    bottom: 80px;
+    font-size: 2rem;
+    animation: emojiFloat 2s ease-out forwards;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+}
+
+@keyframes emojiFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(-180px) scale(1.15);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-280px) scale(0.7);
+    }
+}
+
+/* ── Reaction bar ── */
+.group-reactions__bar {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9991;
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: rgba(30, 41, 59, 0.88);
+    backdrop-filter: blur(16px);
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    animation: barSlideUp 0.3s ease-out;
+}
+
+.group-reactions__btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    padding: 0.35rem;
+    border-radius: 50%;
+    transition: all 0.15s ease;
+    line-height: 1;
+}
+
+.group-reactions__btn:hover {
+    background: rgba(255,255,255,0.1);
+    transform: scale(1.25);
+}
+
+.group-reactions__btn:active {
+    transform: scale(0.9);
+}
+
+@keyframes barSlideUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* 📱 Mobile */
+@media (max-width: 640px) {
+    .group-reactions__bar {
+        bottom: 10px;
+        gap: 0.25rem;
+        padding: 0.4rem 0.75rem;
+    }
+    .group-reactions__btn {
+        font-size: 1.3rem;
+        padding: 0.25rem;
+    }
+}

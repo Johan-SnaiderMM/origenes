@@ -1,0 +1,85 @@
+[
+    {
+      "id": 1,
+      "titulo": "Urabá indígena",
+      "periodo": "Época precolombina",
+      "descripcionBase": "Civilización esplendorosa de los pueblos Cueva, Urabáes, Guna y Emberá: orfebrería sagrada, redes comerciales fluviales y sabiduría cosmológica.",
+      "url_imagen_360": "/scenes/test_360.jpg",
+      "puntosClave": [
+        {
+          "id": 101,
+          "titulo_punto": "Maloka Ancestral",
+          "descripcion_narrativa": "La gran Maloka comunitaria central: santuario de reuniones sagradas donde el Consejo de Ancianos arbitraba disputas territoriales, custodiaba el calendario agrícola de las siembras de maíz y tejía alianzas políticas entre cacicazgos vecinos mediante el trueque de vasijas, resinas y piezas de orfebrería.",
+          "posicion_vectorial": "1.5 0.5 -2.0"
+        },
+        {
+          "id": 102,
+          "titulo_punto": "Cultivo de Maíz",
+          "descripcion_narrativa": "Vastos sembradíos en terrazas escalonadas y tierras aluviales. El maíz no era solo alimento: era el eje espiritual de los pueblos Cueva y Urabáes, cultivado mediante complejos sistemas de rotación estacional cerca de fuentes de agua sagradas que prevenían la erosión y aseguraban cosechas abundantes.",
+          "posicion_vectorial": "-1.8 -0.2 -1.2"
+        },
+        {
+          "id": 103,
+          "titulo_punto": "El Gran Río del Darién",
+          "descripcion_narrativa": "El majestuoso río Atrato —el Gran Dador de Vida— no solo era fuente de peces y agua dulce: era la superautopista comercial del Darién. Inmensas canoas cargadas de oro, vasijas, pescado ahumado y plumas de guacamaya navegaban entre aldeas caribeñas y comunidades del interior, tejiendo una red intertribal que abarcaba cientos de kilómetros.",
+          "posicion_vectorial": "0.5 -0.5 2.5"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "Llegada de los españoles",
+      "periodo": "1501 - 1509",
+      "descripcionBase": "Colisión violenta entre el acero toledano y las flechas envenenadas: el fracaso absoluto del primer asentamiento europeo en tierra firme.",
+      "url_imagen_360": "/scenes/test_360.jpg",
+      "puntosClave": []
+    },
+    {
+      "id": 3,
+      "titulo": "Santa María la Antigua",
+      "periodo": "1510 - 1524",
+      "descripcionBase": "El experimento colonial más bizarro: una ciudad europea con alcalde y obispo, hundida en el fango del Darién y devorada por la selva.",
+      "url_imagen_360": "/scenes/test_360.jpg",
+      "puntosClave": []
+    },
+    {
+      "id": 4,
+      "titulo": "Redescubrimiento: tagua y caucho",
+      "periodo": "Fines s. XIX - Principios s. XX",
+      "descripcionBase": "Bonanza extractiva y colonización antioqueña en busca de recursos selváticos.",
+      "url_imagen_360": "/scenes/test_360.jpg",
+      "puntosClave": []
+    },
+    {
+      "id": 5,
+      "titulo": "La carretera al mar",
+      "periodo": "1926 - 1955",
+      "descripcionBase": "Construcción heroica de la vía que conectó Medellín con el Mar Caribe y rompió el aislamiento.",
+      "url_imagen_360": "/scenes/test_360.jpg",
+      "puntosClave": []
+    },
+    {
+      "id": 6,
+      "titulo": "La era del banano",
+      "periodo": "1959 en adelante",
+      "descripcionBase": "Llegada de grandes bananeras y transformación del territorio hacia la agroindustria de exportación.",
+      "url_imagen_360": "/scenes/test_360.jpg",
+      "puntosClave": []
+    },
+    {
+      "id": 7,
+      "titulo": "Sindicatos y luchas laborales",
+      "periodo": "Década 1970 - 1980",
+      "descripcionBase": "Surgimiento del movimiento obrero frente a la explotación y conquista de derechos de los bananeros.",
+      "url_imagen_360": "/scenes/test_360.jpg",
+      "puntosClave": []
+    },
+    {
+      "id": 8,
+      "titulo": "Conflicto armado",
+      "periodo": "Década 1980 - 2000",
+      "descripcionBase": "Más de 150 masacres documentadas, miles de homicidios y más de un millón de desplazados en la disputa territorial entre guerrillas, paramilitares y Estado.",
+      "url_imagen_360": "/scenes/test_360.jpg",
+      "puntosClave": []
+    }
+  ]

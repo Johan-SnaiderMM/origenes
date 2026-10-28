@@ -1,0 +1,34 @@
+/* ============================================================
+   ThemeToggle — Button style (adapts to navbar green + dark)
+   ============================================================ */
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0.6rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fbc02d;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+}
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.08);
+}
+
+/* Dark mode variant */
+.dark .theme-toggle {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.12);
+    color: #fcd34d;
+}
+.dark .theme-toggle:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(245,158,11,0.4);
+}

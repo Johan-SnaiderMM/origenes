@@ -1,0 +1,208 @@
+/* =====================================================
+   reportModal.css — Light Orígenes Report Modal
+   White card on dark overlay, green-800 typography,
+   amber/orange accent buttons, clean radio options
+   ===================================================== */
+
+/* ── Overlay (dark to highlight the white modal) ── */
+.report-overlay {
+    position: fixed; inset: 0; z-index: 9500;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    display: flex; justify-content: center; align-items: center;
+    padding: 1rem; animation: reportFadeIn 0.2s ease-out;
+}
+@keyframes reportFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Modal Card (White with soft shadow) ── */
+.report-modal {
+    background: #ffffff;
+    width: 100%; max-width: 460px; border-radius: 1.5rem; padding: 2rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+    position: relative;
+    animation: reportSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes reportSlideUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Close Button ── */
+.report-close {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: #f3f4f6; border: none;
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #6b7280; cursor: pointer; transition: all 0.2s;
+}
+.report-close:hover:not(:disabled) {
+    background: #e5e7eb; color: #1f2937; transform: rotate(90deg);
+}
+
+/* ── Header ── */
+.report-header { text-align: center; margin-bottom: 1.75rem; }
+.report-icon-wrapper {
+    width: 64px; height: 64px;
+    background: #fff7ed;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem; border: 1px solid #fed7aa;
+}
+.report-icon { color: #f97316; }
+.report-header h2 {
+    margin: 0 0 0.5rem; font-size: 1.35rem; color: #14532d;
+    font-family: "Outfit", sans-serif; font-weight: 700;
+}
+.report-header p { margin: 0; color: #6b7280; font-size: 0.9rem; line-height: 1.5; }
+
+/* ── Radio Options (green hover, amber selected) ── */
+.report-options { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+.report-option {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.85rem 1rem; border: 1.5px solid #e5e7eb;
+    border-radius: 0.75rem; cursor: pointer; transition: all 0.2s ease;
+    background: #fafafa; user-select: none;
+}
+.report-option:hover {
+    border-color: #a7f3d0;
+    background: #f0fdf4;
+}
+.report-option.selected {
+    border-color: #f59e0b;
+    background: #fffbeb;
+    box-shadow: 0 4px 12px rgba(245,158,11,0.1);
+}
+.report-option input[type="radio"] {
+    accent-color: #f59e0b; width: 1.1rem; height: 1.1rem;
+    cursor: pointer; flex-shrink: 0;
+}
+.report-option span { color: #374151; font-weight: 500; font-size: 0.95rem; }
+
+/* ── Details Textarea (Light) ── */
+.report-details { margin-bottom: 1.5rem; }
+.report-details label { display: block; font-size: 0.85rem; font-weight: 600; color: #166534; margin-bottom: 0.5rem; }
+.report-details textarea {
+    width: 100%; min-height: 90px; resize: none;
+    padding: 0.85rem 1rem; border-radius: 0.75rem;
+    border: 1.5px solid #d1d5db;
+    background: #f9fafb;
+    font-family: "Inter", sans-serif; font-size: 0.9rem;
+    color: #1f2937; transition: all 0.2s; box-sizing: border-box;
+}
+.report-details textarea::placeholder { color: #9ca3af; }
+.report-details textarea:focus {
+    outline: none; border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34,197,94,0.15);
+    background: #ffffff;
+}
+
+/* ── Error Message ── */
+.report-error {
+    background: #fef2f2; color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 0.6rem 1rem; border-radius: 0.5rem;
+    font-size: 0.85rem; font-weight: 500; margin-bottom: 1rem;
+}
+
+/* ── Action Buttons ── */
+.report-actions { display: flex; gap: 0.75rem; }
+.report-btn-cancel, .report-btn-submit {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.85rem; border-radius: 0.75rem; font-weight: 600; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.2s ease;
+}
+.report-btn-cancel {
+    background: transparent; border: 1.5px solid #d1d5db; color: #6b7280;
+}
+.report-btn-cancel:hover:not(:disabled) {
+    background: #f3f4f6; color: #374151;
+}
+.report-btn-submit {
+    background: #f97316;
+    border: none; color: white;
+    box-shadow: 0 4px 12px rgba(249,115,22,0.25);
+}
+.report-btn-submit:hover:not(:disabled) {
+    background: #ea580c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(249,115,22,0.35);
+}
+.report-btn-submit:disabled {
+    opacity: 0.45; cursor: not-allowed;
+    background: #e5e7eb; color: #9ca3af; box-shadow: none; transform: none;
+}
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.animate-spin { animation: spin 1s linear infinite; }
+
+/* ═══════════════════════════════════════════════════════
+   🌙 DARK MODE OVERRIDES
+   Activated when <html class="dark"> is present
+   ═══════════════════════════════════════════════════════ */
+
+.dark .report-overlay {
+    background: rgba(0, 0, 0, 0.7);
+}
+.dark .report-modal {
+    background: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-color: rgba(255,255,255,0.12);
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+}
+
+.dark .report-close {
+    background: rgba(255,255,255,0.08); color: #94a3b8;
+}
+.dark .report-close:hover:not(:disabled) {
+    background: rgba(255,255,255,0.15); color: #f1f5f9;
+}
+
+.dark .report-icon-wrapper {
+    background: linear-gradient(135deg, rgba(249,115,22,0.2), rgba(234,88,12,0.08));
+    border-color: rgba(249,115,22,0.25);
+}
+.dark .report-header h2 { color: #f1f5f9; }
+.dark .report-header p { color: #94a3b8; }
+
+.dark .report-option {
+    border-color: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+}
+.dark .report-option:hover {
+    border-color: rgba(245,158,11,0.4);
+    background: rgba(245,158,11,0.08);
+}
+.dark .report-option.selected {
+    border-color: #f59e0b;
+    background: rgba(245,158,11,0.12);
+    box-shadow: 0 4px 12px rgba(245,158,11,0.15);
+}
+.dark .report-option span { color: #e2e8f0; }
+
+.dark .report-details label { color: #d1d5db; }
+.dark .report-details textarea {
+    border-color: rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.25);
+    color: #f1f5f9;
+}
+.dark .report-details textarea::placeholder { color: #64748b; }
+.dark .report-details textarea:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+    background: rgba(0,0,0,0.35);
+}
+
+.dark .report-error {
+    background: rgba(127,29,29,0.4); color: #fca5a5;
+    border-color: rgba(239,68,68,0.3);
+}
+
+.dark .report-btn-cancel {
+    border-color: rgba(255,255,255,0.15); color: #94a3b8;
+}
+.dark .report-btn-cancel:hover:not(:disabled) {
+    background: rgba(255,255,255,0.06); color: #e2e8f0;
+}
+.dark .report-btn-submit:disabled {
+    background: rgba(255,255,255,0.1); color: #64748b;
+}

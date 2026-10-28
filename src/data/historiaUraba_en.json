@@ -1,0 +1,85 @@
+[
+  {
+    "id": 1,
+    "titulo": "Indigenous Urabá",
+    "periodo": "Pre-Columbian Era",
+    "descripcionBase": "Splendid civilization of the Cueva, Urabáes, Guna, and Emberá peoples: sacred goldsmithing, river trade networks, and cosmological wisdom.",
+    "url_imagen_360": "/scenes/test_360.jpg",
+    "puntosClave": [
+      {
+        "id": 101,
+        "titulo_punto": "Ancestral Maloka",
+        "descripcion_narrativa": "The great central community Maloka: a sanctuary for sacred meetings where the Council of Elders arbitrated territorial disputes, guarded the agricultural calendar for corn planting, and wove political alliances between neighboring chiefdoms through the bartering of vessels, resins, and goldwork.",
+        "posicion_vectorial": "1.5 0.5 -2.0"
+      },
+      {
+        "id": 102,
+        "titulo_punto": "Corn Cultivation",
+        "descripcion_narrativa": "Vast fields in terraced steps and alluvial lands. Corn was not just food: it was the spiritual axis of the Cueva and Urabáes peoples, cultivated through complex seasonal rotation systems near sacred water sources that prevented erosion and ensured abundant harvests.",
+        "posicion_vectorial": "-1.8 -0.2 -1.2"
+      },
+      {
+        "id": 103,
+        "titulo_punto": "The Great River of the Darién",
+        "descripcion_narrativa": "The majestic Atrato River —the Great Giver of Life— was not only a source of fish and freshwater: it was the commercial superhighway of the Darién. Immense canoes laden with gold, vessels, smoked fish, and macaw feathers navigated between Caribbean villages and inland communities, weaving an intertribal network spanning hundreds of kilometers.",
+        "posicion_vectorial": "0.5 -0.5 2.5"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "titulo": "Arrival of the Spanish",
+    "periodo": "1501 - 1509",
+    "descripcionBase": "Violent collision between Toledo steel and poisoned arrows: the absolute failure of the first European settlement on the mainland.",
+    "url_imagen_360": "/scenes/test_360.jpg",
+    "puntosClave": []
+  },
+  {
+    "id": 3,
+    "titulo": "Santa María la Antigua",
+    "periodo": "1510 - 1524",
+    "descripcionBase": "The most bizarre colonial experiment: a European city with a mayor and bishop, sunk in the Darién mud and devoured by the jungle.",
+    "url_imagen_360": "/scenes/test_360.jpg",
+    "puntosClave": []
+  },
+  {
+    "id": 4,
+    "titulo": "Rediscovery: Tagua and Rubber",
+    "periodo": "Late 19th - Early 20th Century",
+    "descripcionBase": "Extractive boom and Antioquian colonization in search of jungle resources.",
+    "url_imagen_360": "/scenes/test_360.jpg",
+    "puntosClave": []
+  },
+  {
+    "id": 5,
+    "titulo": "Road to the Sea",
+    "periodo": "1926 - 1955",
+    "descripcionBase": "Heroic construction of the road that connected Medellín with the Caribbean Sea and broke isolation.",
+    "url_imagen_360": "/scenes/test_360.jpg",
+    "puntosClave": []
+  },
+  {
+    "id": 6,
+    "titulo": "The Banana Era",
+    "periodo": "1959 onwards",
+    "descripcionBase": "Arrival of large banana companies and transformation of the territory into export agroindustry.",
+    "url_imagen_360": "/scenes/test_360.jpg",
+    "puntosClave": []
+  },
+  {
+    "id": 7,
+    "titulo": "Unions and Labor Struggles",
+    "periodo": "1970s - 1980s",
+    "descripcionBase": "Emergence of the labor movement against exploitation and conquest of banana workers' rights.",
+    "url_imagen_360": "/scenes/test_360.jpg",
+    "puntosClave": []
+  },
+  {
+    "id": 8,
+    "titulo": "Armed Conflict",
+    "periodo": "1980s - 2000s",
+    "descripcionBase": "Over 150 documented massacres, thousands of murders, and over a million displaced in the territorial dispute between guerrillas, paramilitaries, and the State.",
+    "url_imagen_360": "/scenes/test_360.jpg",
+    "puntosClave": []
+  }
+]

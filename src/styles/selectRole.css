@@ -1,0 +1,129 @@
+/* ============================================================
+   👑 SelectRole — Estilos de Selección de Rol
+   ============================================================ */
+
+.select-role {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Evita scroll global */
+}
+
+.select-role__main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Centrar verticalmente para aprovechar espacio */
+    gap: 1.25rem;
+    /* Reducido */
+    padding: 2.5rem 1rem 1rem;
+    /* Reducido */
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.select-role__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 800;
+    color: #fefce8;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+.select-role__description {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.55);
+    max-width: 600px;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+}
+
+.role-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.role-card {
+    background: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.role-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    border-color: rgba(245, 158, 11, 0.25);
+}
+
+.role-card__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fbbf24;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.role-card__description {
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.5;
+    font-size: 0.9rem;
+}
+
+.role-card__input {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    background: rgba(0, 0, 0, 0.3);
+    color: #fbbf24;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.role-card__input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.role-card__input:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12);
+}
+
+/* 📱 Responsive */
+@media (max-width: 640px) {
+    .role-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .role-card {
+        min-height: auto;
+        padding: 2rem;
+    }
+}

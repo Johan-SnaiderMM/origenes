@@ -1,0 +1,167 @@
+/* ================================
+   🌿 Tema Visual — Proyecto Urabá
+   ================================ */
+
+/* Tipografías principales */
+/* Import movido a index.css para evitar error de Vite/PostCSS */
+
+/* Aplicación global */
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(-45deg, #f0fdf4, #fefce8, #dcfce7, #fef3c7);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: #3E2723;
+  scroll-behavior: smooth;
+  min-height: 100vh;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-bg {
+  background: linear-gradient(-45deg, #f0fdf4, #fefce8, #dcfce7, #fef3c7);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+/* Titulares */
+h1,
+h2,
+h3 {
+  font-family: 'Montserrat', sans-serif;
+  color: #1B5E20;
+}
+
+/* Botones base */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #1B5E20;
+  color: white;
+  box-shadow: 0 4px 8px rgba(27, 94, 32, 0.2);
+}
+
+.btn-primary:hover {
+  background: #2E7D32;
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(27, 94, 32, 0.3);
+}
+
+.btn-secondary {
+  background: #FBC02D;
+  color: #4E342E;
+  box-shadow: 0 4px 8px rgba(251, 192, 45, 0.2);
+}
+
+.btn-secondary:hover {
+  background: #FDD835;
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(251, 192, 45, 0.3);
+}
+
+/* Tarjetas de evento */
+.card {
+  background: #FAFAFA;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Animación de aparición */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Los estilos del navbar están en styles/navbar.css */
+
+
+/* Quitar barra de desplazamiento si no hay contenido que lo requiera */
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+  /* evita scroll lateral */
+  overflow-y: auto;
+  scrollbar-width: none;
+  /* para Firefox */
+}
+
+/* Oculta la barra en navegadores basados en WebKit (Chrome, Edge, Safari) */
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Login */
+input:focus {
+  border-color: #1B5E20;
+  box-shadow: 0 0 0 2px rgba(27, 94, 32, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════
+   🌙 GLOBAL DARK MODE
+   Activated when <html class="dark"> is present
+   ═══════════════════════════════════════════════════════ */
+
+/* Smooth transition for all theme switches */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body,
+html.dark body {
+  background: linear-gradient(145deg, #0f172a 0%, #1a1a2e 40%, #0d1117 100%);
+  background-size: 100% 100%;
+  animation: none;
+  color: #e2e8f0;
+}
+
+.dark h1, .dark h2, .dark h3 {
+  color: #f1f5f9;
+}
+
+.dark .animated-bg {
+  background: linear-gradient(145deg, #0f172a, #1a1a2e, #0d1117);
+  background-size: 100% 100%;
+  animation: none;
+}
+
+.dark .card {
+  background: rgba(255,255,255,0.07);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.dark input:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(245,158,11,0.2);
+}

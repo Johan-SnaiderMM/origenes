@@ -1,0 +1,327 @@
+/* ============================================================
+   🗺 MapView — Estilos de la Línea del Tiempo / Mapa
+   ============================================================ */
+
+.map-view {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.map-view__main {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem 6rem;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    overflow-y: auto;
+}
+
+.map-view__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    /* Ligeramente más pequeño */
+    font-weight: 800;
+    color: #1b5e20;
+    text-align: center;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.2rem;
+    /* Menos espacio sobrante debajo del título */
+}
+
+.map-view__title--solo {
+    margin-top: 11px;
+    /* Lo sube solo un poco en modo "explorar solo" */
+}
+
+/* 🏺 Tarjeta de Grupo */
+.group-info-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    border-radius: 1rem;
+    padding: 0.75rem 1.25rem;
+    width: 100%;
+    max-width: 440px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 5px solid #1b5e20;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+.group-info-card__right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.participants-count {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #e8f5e9;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #c8e6c9;
+    animation: pulse-green 2s infinite;
+}
+
+.participants-count__icon {
+    font-size: 1rem;
+}
+
+.participants-count__number {
+    font-weight: 800;
+    color: #2e7d32;
+    font-size: 0.95rem;
+}
+
+@keyframes pulse-green {
+    0% {
+        box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(46, 125, 50, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(46, 125, 50, 0);
+    }
+}
+
+.group-info-card__content {
+    display: flex;
+    flex-direction: column;
+}
+
+.group-info-card__label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: #1b5e20;
+    opacity: 0.7;
+    margin-bottom: -2px;
+}
+
+.group-info-card__code {
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #1b5e20;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* 🗺 Rejilla de Eventos */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* Permitir hasta 4 columnas */
+    gap: 1.25rem;
+    /* Separación balanceada no tan grande */
+    width: 100%;
+}
+
+.event-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 1rem;
+    /* Bordes redondeados más compactos */
+    padding: 1.25rem;
+    /* Ajustar padding para que no sea tan alta */
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-left: 6px solid #1b5e20;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    /* Menos espacio entre titulo y categoria */
+    position: relative;
+}
+
+.event-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(27, 94, 32, 0.12);
+    background: #f0fdf4;
+    border-left-width: 10px;
+}
+
+.event-card__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.15rem;
+    /* Bajar tamaño para que no haga tantas líneas */
+    font-weight: 700;
+    color: #1b5e20;
+}
+
+.event-card__date {
+    font-size: 0.85rem;
+    color: #4e342e;
+    font-weight: 600;
+    background: rgba(27, 94, 32, 0.08);
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.4rem;
+    align-self: flex-start;
+}
+
+.event-card__arrow {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    color: #1b5e20;
+}
+
+.event-card:hover .event-card__arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* 📱 Responsive */
+@media (max-width: 640px) {
+    .map-view__main {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .group-info-card__code {
+        font-size: 2.2rem;
+    }
+}
+
+/* Waiting Module for Companions */
+.companion-waiting-msg {
+    background: #fff8e1;
+    border: 1px solid #ffccbc;
+    border-radius: 12px;
+    padding: 1rem;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #5d4037;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0.5rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.spinner-small {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(121, 85, 72, 0.2);
+    border-top-color: #795548;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.events-grid--disabled {
+    opacity: 0.6;
+    pointer-events: none;
+    filter: grayscale(0.5);
+}
+
+/* ═══════════════════════════════════════════════════════
+   🌙 DARK MODE OVERRIDES
+   ═══════════════════════════════════════════════════════ */
+
+.dark .map-view__title { color: #f1f5f9; }
+
+.dark .group-info-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-left-color: rgba(245,158,11,0.5);
+    border-color: rgba(255,255,255,0.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+.dark .group-info-card__label { color: #fcd34d; }
+.dark .group-info-card__code { color: #f1f5f9; }
+
+.dark .participants-count {
+    background: rgba(34,197,94,0.12);
+    border-color: rgba(34,197,94,0.25);
+}
+.dark .participants-count__number { color: #86efac; }
+
+.dark .event-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(255,255,255,0.1);
+    border-left-color: rgba(245,158,11,0.4);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.dark .event-card:hover {
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    border-left-color: #f59e0b;
+}
+
+.dark .event-card__title { color: #fcd34d; }
+.dark .event-card__date {
+    color: #fdba74;
+    background: rgba(245,158,11,0.12);
+}
+.dark .event-card__arrow { color: #f59e0b; }
+
+.dark .companion-waiting-msg {
+    background: rgba(120,53,15,0.3);
+    border-color: rgba(245,158,11,0.25);
+    color: #fcd34d;
+}
+.dark .spinner-small {
+    border-color: rgba(245,158,11,0.2);
+    border-top-color: #f59e0b;
+}
+
+/* ✨ Cascade Fade-In Animation for event cards */
+@keyframes eventCardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.event-card--animated {
+    opacity: 0;
+    animation: eventCardFadeIn 0.5s ease-out forwards;
+}

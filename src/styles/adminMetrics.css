@@ -1,0 +1,191 @@
+/* ============================================================
+   📊 AdminMetrics — Panel de Métricas
+   ============================================================ */
+
+.admin-metrics {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    font-family: 'Inter', sans-serif;
+}
+
+.admin-metrics__main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+}
+
+.admin-metrics__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 800;
+    color: #f59e0b;
+    margin-bottom: 0.25rem;
+}
+
+.admin-metrics__subtitle {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.admin-metrics__loading {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    padding: 4rem 0;
+    font-size: 1.1rem;
+}
+
+/* ── Stat Cards ── */
+.admin-metrics__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.metric-card {
+    background: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 1rem;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border-left: 4px solid;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    transition: transform 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+}
+
+.metric-card__emoji {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.metric-card__value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #e2e8f0;
+    display: block;
+}
+
+.metric-card__label {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ── Sections ── */
+.admin-metrics__section {
+    margin-bottom: 2.5rem;
+}
+
+.admin-metrics__section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 1rem;
+}
+
+/* ── Bar Chart ── */
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    height: 160px;
+    padding: 1rem;
+    background: rgba(30, 41, 59, 0.6);
+    border-radius: 1rem;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.bar-chart__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.bar-chart__bar {
+    width: 100%;
+    max-width: 48px;
+    background: linear-gradient(180deg, #f59e0b, #d97706);
+    border-radius: 0.5rem 0.5rem 0 0;
+    min-height: 8px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bar-chart__value {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #1e293b;
+    padding-top: 4px;
+}
+
+.bar-chart__label {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.4rem;
+    text-transform: uppercase;
+}
+
+/* ── Audit Table ── */
+.audit-table-wrap {
+    overflow-x: auto;
+    border-radius: 1rem;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.audit-table thead {
+    background: rgba(30, 41, 59, 0.9);
+}
+
+.audit-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    color: #f59e0b;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+}
+
+.audit-table td {
+    padding: 0.65rem 1rem;
+    color: rgba(255,255,255,0.7);
+    border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.audit-table tbody tr:hover {
+    background: rgba(245, 158, 11, 0.05);
+}
+
+/* 📱 Mobile */
+@media (max-width: 640px) {
+    .admin-metrics__cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .metric-card__value {
+        font-size: 1.6rem;
+    }
+    .bar-chart {
+        height: 120px;
+    }
+}

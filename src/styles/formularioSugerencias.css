@@ -1,0 +1,721 @@
+/* ============================================================
+   📝 FormularioSugerencias — Estilos del modal de sugerencias
+   ============================================================ */
+
+/* ── Overlay ──────────────────────────────────────────────────── */
+.sug-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: sugFadeIn 0.3s ease-out;
+    padding: 1rem;
+}
+
+/* ── Modal ────────────────────────────────────────────────────── */
+.sug-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+        0 25px 60px -12px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    animation: sugSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sug-modal--success {
+    max-width: 420px;
+}
+
+/* ── Header ───────────────────────────────────────────────────── */
+.sug-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #388e3c 100%);
+    border-bottom: 3px solid rgba(255, 255, 255, 0.15);
+}
+
+.sug-header__left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sug-header__icon-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.sug-header__title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #ffffff !important;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.sug-header__subtitle {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin: 0;
+    font-weight: 400;
+}
+
+.sug-header__close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.sug-header__close:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: rotate(90deg);
+}
+
+/* ── Body / Form ──────────────────────────────────────────────── */
+.sug-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: #c8e6c9 transparent;
+}
+
+.sug-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sug-body::-webkit-scrollbar-thumb {
+    background: #c8e6c9;
+    border-radius: 3px;
+}
+
+/* ── Fields ───────────────────────────────────────────────────── */
+.sug-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.sug-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1b5e20;
+    letter-spacing: 0.01em;
+}
+
+.sug-required {
+    color: #d32f2f;
+    font-size: 0.9em;
+}
+
+.sug-hint {
+    font-size: 0.78rem;
+    color: #6d4c41;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.sug-hint--note {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 10px;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.78rem;
+    color: #5d4037;
+}
+
+/* ── Inputs ───────────────────────────────────────────────────── */
+.sug-input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #2d3436;
+    background: #fafafa;
+    transition: all 0.25s ease;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.sug-input:focus {
+    border-color: #2e7d32;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+.sug-input--error {
+    border-color: #e53935 !important;
+    background: #fff5f5;
+}
+
+.sug-input--error:focus {
+    box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.12);
+}
+
+.sug-textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #2d3436;
+    background: #fafafa;
+    transition: all 0.25s ease;
+    outline: none;
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.55;
+    box-sizing: border-box;
+}
+
+.sug-textarea:focus {
+    border-color: #2e7d32;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+.sug-char-count {
+    font-size: 0.72rem;
+    color: #9e9e9e;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Escenas dinámicas ────────────────────────────────────────── */
+.sug-escenas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sug-escena-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: sugSlideIn 0.25s ease-out;
+}
+
+.sug-escena-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1b5e20, #2e7d32);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.sug-input--escena {
+    flex: 1;
+}
+
+.sug-escena-remove {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1.5px solid #ef9a9a;
+    background: #ffebee;
+    color: #c62828;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.sug-escena-remove:hover {
+    background: #ffcdd2;
+    border-color: #e57373;
+    transform: scale(1.05);
+}
+
+.sug-add-escena {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1rem;
+    border: 2px dashed #a5d6a7;
+    border-radius: 12px;
+    background: transparent;
+    color: #2e7d32;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-top: 0.25rem;
+    align-self: flex-start;
+}
+
+.sug-add-escena:hover {
+    background: #e8f5e9;
+    border-color: #66bb6a;
+    transform: translateX(4px);
+}
+
+/* ── Dropzone de imagen ───────────────────────────────────────── */
+.sug-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border: 2px dashed #c8e6c9;
+    border-radius: 16px;
+    background: #f1f8e9;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: #4caf50;
+}
+
+.sug-dropzone:hover {
+    border-color: #66bb6a;
+    background: #e8f5e9;
+    transform: scale(1.01);
+}
+
+.sug-dropzone__text {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #2e7d32;
+}
+
+.sug-dropzone__formats {
+    font-size: 0.72rem;
+    color: #689f38;
+}
+
+/* ── Image preview ────────────────────────────────────────────── */
+.sug-image-preview {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #c8e6c9;
+    background: #f9fbe7;
+}
+
+.sug-image-preview img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.sug-image-preview__remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.sug-image-preview__remove:hover {
+    background: #c62828;
+    transform: scale(1.1);
+}
+
+.sug-image-preview__name {
+    display: block;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.72rem;
+    color: #5d4037;
+    background: rgba(255, 255, 255, 0.85);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* ── Images grid (multi-image) ───────────────────────────────── */
+.sug-images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.sug-images-grid .sug-image-preview {
+    aspect-ratio: 4/3;
+}
+
+.sug-images-grid .sug-image-preview img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+}
+
+/* ── Error messages ───────────────────────────────────────────── */
+.sug-error {
+    font-size: 0.76rem;
+    color: #c62828;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    animation: sugShake 0.35s ease;
+}
+
+.sug-submit-error {
+    background: #ffebee;
+    border: 1px solid #ef9a9a;
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    font-size: 0.82rem;
+    color: #b71c1c;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ── Footer / Botones ─────────────────────────────────────────── */
+.sug-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #f0f0f0;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+}
+
+.sug-btn {
+    padding: 0.7rem 1.4rem;
+    border-radius: 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sug-btn--cancel {
+    background: #f1f2f6;
+    color: #2f3542;
+}
+
+.sug-btn--cancel:hover {
+    background: #dfe6e9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.sug-btn--submit {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32);
+    color: white;
+    box-shadow: 0 4px 12px rgba(27, 94, 32, 0.25);
+}
+
+.sug-btn--submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(27, 94, 32, 0.35);
+}
+
+.sug-btn--submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* ── Spinner de envío ─────────────────────────────────────────── */
+.sug-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2.5px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: sugSpin 0.7s linear infinite;
+}
+
+/* ── Vista de éxito ───────────────────────────────────────────── */
+.sug-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    gap: 0.75rem;
+}
+
+.sug-success__icon {
+    font-size: 3rem;
+    animation: sugBounce 0.6s ease;
+}
+
+.sug-success__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #1b5e20 !important;
+    margin: 0;
+}
+
+.sug-success__text {
+    font-size: 0.9rem;
+    color: #5d4037;
+    line-height: 1.6;
+    max-width: 320px;
+}
+
+.sug-success__loader {
+    width: 60px;
+    height: 4px;
+    background: #e8f5e9;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.sug-success__loader::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #1b5e20, #4caf50);
+    border-radius: 4px;
+    animation: sugProgress 3s linear forwards;
+}
+
+/* ── FAB: Botón flotante ──────────────────────────────────────── */
+.fab-sugerencia {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 2500;
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    border: none;
+    background: linear-gradient(135deg, #1b5e20, #2e7d32, #388e3c);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 6px 20px rgba(27, 94, 32, 0.35),
+        0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: sugFabIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
+}
+
+.fab-sugerencia:hover {
+    transform: scale(1.1) translateY(-3px);
+    box-shadow:
+        0 10px 30px rgba(27, 94, 32, 0.45),
+        0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.fab-sugerencia:active {
+    transform: scale(0.95);
+}
+
+/* Tooltip del FAB */
+.fab-sugerencia__tooltip {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(27, 94, 32, 0.95);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border-radius: 10px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    transform: translateY(-50%) translateX(8px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.fab-sugerencia__tooltip::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-left-color: rgba(27, 94, 32, 0.95);
+    border-right: none;
+}
+
+.fab-sugerencia:hover .fab-sugerencia__tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* Pulse animation ring */
+.fab-sugerencia::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 22px;
+    border: 2px solid rgba(27, 94, 32, 0.3);
+    animation: sugFabPulse 2.5s ease-in-out infinite;
+}
+
+/* ── Animations ───────────────────────────────────────────────── */
+@keyframes sugFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes sugSlideUp {
+    from {
+        transform: translateY(30px) scale(0.97);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes sugSlideIn {
+    from {
+        transform: translateX(-10px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes sugShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+
+@keyframes sugSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes sugBounce {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes sugProgress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes sugFabIn {
+    from {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes sugFabPulse {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0;
+        transform: scale(1.15);
+    }
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .sug-modal {
+        max-height: 95vh;
+        border-radius: 20px;
+    }
+
+    .sug-body {
+        padding: 1.25rem;
+    }
+
+    .sug-header {
+        padding: 1rem 1.25rem;
+    }
+
+    .sug-footer {
+        flex-direction: column-reverse;
+    }
+
+    .sug-btn {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .fab-sugerencia {
+        bottom: 1rem;
+        right: 1rem;
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+    }
+
+    .fab-sugerencia__tooltip {
+        display: none;
+    }
+}
