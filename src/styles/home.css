@@ -170,3 +170,7 @@
         width: 100%;
     }
 }
+
+/* Modo invitado */
+.home-hero__guest-note { margin-top: 1.5rem; max-width: 40rem; font-size: 0.9rem; color: #3e2723; opacity: 0.8; }
+.dark .home-hero__guest-note { color: #cbd5e1; }

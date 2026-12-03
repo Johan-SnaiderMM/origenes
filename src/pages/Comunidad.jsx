@@ -15,6 +15,7 @@ import ConfirmModal from "../components/ConfirmModal";
 import ReportModal from "../components/ReportModal";
 import { apiFetch } from "../utils/api";
 import { useLanguage } from "../context/LanguageContext";
+import { isGuest } from "../utils/session";
 import "../styles/comunidad.css";
 
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "djzrwc0hn";
@@ -343,7 +344,13 @@ export default function Comunidad() {
                     )}
                 </div>
 
-                {/* Formulario */}
+                {/* Formulario (los invitados solo leen) */}
+                {isGuest() ? (
+                    <div className="comunidad-guest">
+                        <p>{t("comunidad.guest_note")}</p>
+                        <button type="button" onClick={() => navigate("/login")}>{t("comunidad.guest_cta")}</button>
+                    </div>
+                ) : (
                 <form className="comunidad-form" onSubmit={handleSubmit}>
                     <div className="comunidad-form__field">
                         <label className="comunidad-form__label" htmlFor="comunidad-autor">{t("comunidad.form_name_placeholder")}</label>
@@ -378,6 +385,7 @@ export default function Comunidad() {
                         {submitting ? (<><span className="comunidad-spinner" /> {t("comunidad.loading")}</>) : (<><Send size={18} /> {t("comunidad.form_submit")}</>)}
                     </button>
                 </form>
+                )}
 
                 {/* Filtros */}
                 <div className="comunidad-filters">

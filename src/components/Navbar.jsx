@@ -14,6 +14,7 @@ import "../styles/navbar.css";
 import ThemeToggle from "./ThemeToggle";
 import NotificationBell from "./NotificationBell";
 import { useLanguage } from "../context/LanguageContext";
+import { clearSession, isGuest } from "../utils/session";
 
 // Icono de mapa para el botón "Volver"
 function IconBack() {
@@ -91,11 +92,7 @@ export default function Navbar({ onBack, backLabel, subtitulo, modo }) {
   const handleAction = onBack
     ? onBack
     : () => {
-      localStorage.removeItem("authToken");
-      localStorage.removeItem("userEmail");
-      localStorage.removeItem("userName");
-      localStorage.removeItem("userRol");
-      localStorage.removeItem("userId");
+      clearSession();
       window.location.href = "/login";
     };
 
@@ -156,6 +153,8 @@ export default function Navbar({ onBack, backLabel, subtitulo, modo }) {
             {t("navbar.greeting", { name: firstName })}
           </span>
         )}
+
+        {isGuest() && <span className="navbar__greeting">{t("navbar.guest")}</span>}
 
         {avatarUrl && (
           <img

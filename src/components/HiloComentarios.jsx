@@ -11,6 +11,7 @@ import {
 import ConfirmModal from "./ConfirmModal";
 import { apiFetch } from "../utils/api";
 import { useLanguage } from "../context/LanguageContext";
+import { isGuest } from "../utils/session";
 
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "djzrwc0hn";
 const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || "origenes_sugerencias";
@@ -44,7 +45,7 @@ function Comentario({
 
     const children = allComments.filter(c => c.parent_id === comment.id);
     const isOP = comment.autor !== "Anónimo" && comment.autor === postAutor;
-    const canReply = depth < 1;
+    const canReply = depth < 1 && !isGuest();
     // El usuario es el autor si su email coincide con el email del comentario
     const isOwnComment = userEmail && comment.user_email && comment.user_email.toLowerCase() === userEmail.toLowerCase();
 
@@ -414,6 +415,7 @@ export default function HiloComentarios({ post, formatDate, onImageClick, userEm
 
             {isOpen && (
                 <div className="hilo-panel">
+                    {!isGuest() && (
                     <form className="hilo-root-form" onSubmit={(e) => { e.preventDefault(); handleCreateComment(newCommentText, null, newCommentImage); }}>
                         <div className="hilo-root-form__row">
                             <textarea className="hilo-root-form__input" placeholder={t('comments.placeholder')} value={newCommentText}
@@ -435,6 +437,7 @@ export default function HiloComentarios({ post, formatDate, onImageClick, userEm
                             </div>
                         )}
                     </form>
+                    )}
 
                     {loading && <div className="hilo-loading"><Loader2 size={20} className="hilo-spinner-icon" /><span>{t('comments.loading')}</span></div>}
                     {!loading && comments.length === 0 && <p className="hilo-empty">{t('comments.empty')}</p>}

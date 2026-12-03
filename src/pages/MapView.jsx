@@ -7,6 +7,7 @@ import { unlockAudio } from "../audio/audioController";
 import { useRecorrido } from "../context/useRecorrido";
 import { useUI } from "../context/UIContext";
 import { useLanguage } from "../context/LanguageContext";
+import { isGuest } from "../utils/session";
 import hitosES from "../data/historiaUraba.json";
 import hitosEN from "../data/historiaUraba_en.json";
 import "../styles/mapView.css";
@@ -234,7 +235,7 @@ export default function MapView() {
           </svg>
           <span className="fab-sugerencia__tooltip">{t('map.manage_history')}</span>
         </button>
-      ) : (
+      ) : !isGuest() && (
         <button
           className="fab-sugerencia"
           onClick={() => setShowSugerencias(true)}

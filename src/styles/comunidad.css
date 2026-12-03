@@ -444,3 +444,10 @@
     .hilo-comentario__image { max-height: 180px; }
     .comunidad-admin-tools { flex-wrap: wrap; }
 }
+
+/* Modo invitado */
+.comunidad-guest { background: rgba(255,255,255,0.55); border: 1px solid rgba(27,94,32,0.12); border-radius: 1.25rem; padding: 1.25rem 1.5rem; margin-bottom: 2rem; color: #3e2723; text-align: center; }
+.comunidad-guest p { margin: 0 0 0.75rem; line-height: 1.5; }
+.comunidad-guest button { border: none; border-radius: 0.75rem; padding: 0.6rem 1.25rem; background: #1b5e20; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.dark .comunidad-guest { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: #cbd5e1; }
+.dark .comunidad-guest button { background: #f97316; }

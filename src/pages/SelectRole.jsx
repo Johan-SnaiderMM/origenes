@@ -4,7 +4,8 @@ import { useRecorrido } from "../context/useRecorrido";
 import { useUI } from "../context/UIContext";
 import { generateGroupId } from "../utils/generateGroupId";
 import { apiFetch } from "../utils/api";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { isGuest } from "../utils/session";
 import Navbar from "../components/Navbar";
 import "../styles/selectRole.css";
 import "../styles/footer.css";
@@ -15,6 +16,11 @@ export default function SelectRole() {
   const { showAlert } = useUI();
   const { t } = useLanguage();
   const [codigo, setCodigo] = useState("");
+
+  // El recorrido en grupo escribe en la base de datos: no está disponible para invitados.
+  useEffect(() => {
+    if (isGuest()) navigate("/");
+  }, [navigate]);
 
   const handleBack = () => {
     cerrarGrupo();

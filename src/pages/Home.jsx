@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import { useRecorrido } from "../context/useRecorrido";
 import { useLanguage } from "../context/LanguageContext";
 import { unlockAudio } from "../audio/audioController";
+import { isGuest } from "../utils/session";
 import "../styles/home.css";
 import "../styles/footer.css";
 
@@ -11,10 +12,11 @@ export default function Home() {
     const navigate = useNavigate();
     const { modo, setModo } = useRecorrido();
     const { t } = useLanguage();
+    const guest = isGuest();
 
     useEffect(() => {
         const email = localStorage.getItem("userEmail");
-        if (!email) navigate("/login");
+        if (!email && !isGuest()) navigate("/login");
     }, [navigate]);
 
     return (
@@ -41,16 +43,18 @@ export default function Home() {
                     >
                         {t("home.btn_solo")}
                     </button>
-                    <button
-                        className="hero-btn hero-btn--secondary"
-                        onClick={() => {
-                            unlockAudio(); // Desbloquear audio desde el gesto del usuario
-                            setModo("grupo");
-                            navigate("/select-role");
-                        }}
-                    >
-                        {t("home.btn_group")}
-                    </button>
+                    {!guest && (
+                        <button
+                            className="hero-btn hero-btn--secondary"
+                            onClick={() => {
+                                unlockAudio(); // Desbloquear audio desde el gesto del usuario
+                                setModo("grupo");
+                                navigate("/select-role");
+                            }}
+                        >
+                            {t("home.btn_group")}
+                        </button>
+                    )}
                     <button
                         className="hero-btn hero-btn--community"
                         onClick={() => navigate("/comunidad")}
@@ -58,6 +62,8 @@ export default function Home() {
                         {t("home.btn_community")}
                     </button>
                 </div>
+
+                {guest && <p className="home-hero__guest-note">{t("home.guest_note")}</p>}
             </main>
 
             <footer className="premium-footer">

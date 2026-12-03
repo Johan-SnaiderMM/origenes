@@ -4,6 +4,7 @@ import { Mail, ArrowLeft, ShieldCheck, Globe } from "lucide-react";
 import { apiFetch } from "../utils/api";
 import { useLanguage } from "../context/LanguageContext";
 import ThemeToggle from "../components/ThemeToggle";
+import { clearSession, enterGuestMode } from "../utils/session";
 import "../styles/login.css";
 
 export default function Login() {
@@ -54,6 +55,7 @@ export default function Login() {
             }
 
             // Login Exitoso
+            clearSession();
             localStorage.setItem("authToken", data.token);
             localStorage.setItem("userEmail", data.email);
             localStorage.setItem("userName", data.name);
@@ -199,6 +201,16 @@ export default function Login() {
                             t('login.submit')
                         )}
                     </button>
+
+                    <button
+                        type="button"
+                        className="login-guest-btn"
+                        id="login-guest-btn"
+                        onClick={() => { enterGuestMode(); navigate("/"); }}
+                    >
+                        {t('login.guest_btn')}
+                    </button>
+                    <p className="login-guest-note">{t('login.guest_note')}</p>
 
                     <div className="login-footer">
                         <span className="login-footer__link" onClick={() => navigate("/register")}>

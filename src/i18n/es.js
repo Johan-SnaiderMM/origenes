@@ -3,6 +3,7 @@
 // ============================================================
 const es = {
   navbar: {
+    guest: "Invitado",
     brand: "Orígenes",
     greeting: "Hola, {name}",
     logout: "Salir",
@@ -13,6 +14,7 @@ const es = {
     lang_switch: "Switch to English",
   },
   home: {
+    guest_note: "Estás en modo invitado. El recorrido en grupo y las publicaciones requieren una cuenta.",
     title: "Orígenes de Urabá",
     description:
       "Explora los orígenes, la cultura y la memoria de una región donde la tierra, el mar y la historia se entrelazan en una experiencia inmersiva única.",
@@ -23,6 +25,8 @@ const es = {
     footer_brand: "Orígenes de Urabá",
   },
   comunidad: {
+    guest_note: "Estás en modo invitado: puedes leer los relatos. Para publicar, responder o dar me gusta, inicia sesión.",
+    guest_cta: "Iniciar sesión",
     title: "Muro de la Comunidad",
     header_title: "💬 Muro de la Comunidad",
     header_subtitle: "Comparte relatos, imágenes y memorias de nuestra tierra",
@@ -299,6 +303,8 @@ const es = {
     next_scene: "Siguiente Escena",
   },
   login: {
+    guest_btn: "👀 Explorar sin cuenta",
+    guest_note: "Recorre los momentos y escucha a Aruma. Para publicar o ir en grupo necesitas una cuenta.",
     logo: "🌿 Orígenes",
     welcome: "Bienvenido de nuevo",
     email_label: "Correo electrónico",
