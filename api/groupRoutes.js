@@ -196,16 +196,15 @@ export default function groupRoutes(db, verificarToken) {
         }
     });
 
-    // ── GET /:groupId/reactions?since=TIMESTAMP — Poll reacciones recientes ──
+    // ── GET /:groupId/reactions — Reacciones de los últimos 10 segundos ──
+    // La ventana usa el reloj de la base; el navegador descarta por id las que ya mostró.
     router.get("/:groupId/reactions", async (req, res) => {
         try {
-            const since = req.query.since || new Date(Date.now() - 10000).toISOString();
-
             const result = await db.execute({
                 sql: `SELECT id, user_email, emoji, created_at FROM group_reactions
-                      WHERE group_id = ? AND created_at > ?
+                      WHERE group_id = ? AND created_at > datetime('now', '-10 seconds')
                       ORDER BY created_at DESC LIMIT 50`,
-                args: [req.params.groupId, since],
+                args: [req.params.groupId],
             });
 
             res.json(result.rows.map((fila) => sinCorreo(fila, req.user.email)));

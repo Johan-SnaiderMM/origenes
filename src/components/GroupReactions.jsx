@@ -14,7 +14,7 @@ export default function GroupReactions() {
     const { modo, groupId } = useRecorrido();
     const { t } = useLanguage();
     const [floatingEmojis, setFloatingEmojis] = useState([]);
-    const lastPollRef = useRef(new Date().toISOString());
+    const vistasRef = useRef(new Set()); // ids de reacciones ya recibidas
     const userEmail = (localStorage.getItem("userEmail") || "").trim().toLowerCase();
     const idCounter = useRef(0);
 
@@ -48,27 +48,24 @@ export default function GroupReactions() {
 
         const poll = async () => {
             try {
-                const res = await apiFetch(
-                    `/api/groups/${groupId}/reactions?since=${encodeURIComponent(lastPollRef.current)}`
-                );
+                const res = await apiFetch(`/api/groups/${groupId}/reactions`);
                 if (!res.ok) return;
 
                 const reactions = await res.json();
-                if (reactions.length > 0) {
-                    lastPollRef.current = new Date().toISOString();
 
-                    // Show others' reactions (filter out own)
-                    const others = reactions.filter((r) => !r.es_propio);
-                    for (const r of others) {
-                        const id = ++idCounter.current;
-                        setFloatingEmojis((prev) => [
-                            ...prev,
-                            { id, emoji: r.emoji, x: Math.random() * 80 + 10 },
-                        ]);
-                        setTimeout(() => {
-                            setFloatingEmojis((prev) => prev.filter((e) => e.id !== id));
-                        }, 2000);
-                    }
+                // El servidor repite las de los últimos segundos: solo se animan las nuevas de otras personas
+                const nuevas = reactions.filter((r) => !vistasRef.current.has(r.id));
+                nuevas.forEach((r) => vistasRef.current.add(r.id));
+
+                for (const r of nuevas.filter((r) => !r.es_propio)) {
+                    const id = ++idCounter.current;
+                    setFloatingEmojis((prev) => [
+                        ...prev,
+                        { id, emoji: r.emoji, x: Math.random() * 80 + 10 },
+                    ]);
+                    setTimeout(() => {
+                        setFloatingEmojis((prev) => prev.filter((e) => e.id !== id));
+                    }, 2000);
                 }
             } catch (err) {
                 console.warn("[Reactions] Poll error:", err.message);
