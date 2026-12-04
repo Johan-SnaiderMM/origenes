@@ -13,19 +13,39 @@ export default function groupRoutes(db, verificarToken) {
     // Todo el recorrido en grupo requiere sesión; los invitados no lo tienen disponible.
     router.use(verificarToken);
 
+    // Mover o cerrar un grupo es solo de quien lo creó
+    async function soloLider(req, res, next) {
+        try {
+            const result = await db.execute({
+                sql: "SELECT leader_id FROM groups WHERE id = ?",
+                args: [req.params.groupId],
+            });
+            const lider = result.rows[0]?.leader_id;
+            if (lider == null || Number(lider) !== Number(req.user.id)) {
+                return res.status(403).json({ error: "Solo el líder del grupo puede hacer esto." });
+            }
+            next();
+        } catch (err) {
+            console.error("[Groups] Error al comprobar líder:", err.message);
+            res.status(500).json({ error: "Error al comprobar el líder." });
+        }
+    }
+
     // ── POST / — Crear grupo (líder) ──
     router.post("/", async (req, res) => {
         try {
             const { groupId } = req.body;
             if (!groupId) return res.status(400).json({ error: "groupId requerido." });
 
-            // Upsert: si ya existe, reactivar; si no, crear
-            await db.execute({
-                sql: `INSERT INTO groups (id, is_active, current_moment_id, current_scene_index, current_subtitle, created_at)
-                      VALUES (?, 1, NULL, 0, '', CURRENT_TIMESTAMP)
-                      ON CONFLICT(id) DO UPDATE SET is_active = 1, current_moment_id = NULL, current_scene_index = 0, current_subtitle = '', created_at = CURRENT_TIMESTAMP`,
-                args: [groupId],
+            // Upsert: crear, o reutilizar el código si el grupo está cerrado, es propio o quedó abierto hace más de un día
+            const creado = await db.execute({
+                sql: `INSERT INTO groups (id, leader_id, is_active, current_moment_id, current_scene_index, current_subtitle, created_at)
+                      VALUES (?, ?, 1, NULL, 0, '', CURRENT_TIMESTAMP)
+                      ON CONFLICT(id) DO UPDATE SET leader_id = excluded.leader_id, is_active = 1, current_moment_id = NULL, current_scene_index = 0, current_subtitle = '', created_at = CURRENT_TIMESTAMP
+                      WHERE groups.is_active = 0 OR groups.leader_id = excluded.leader_id OR groups.created_at < datetime('now', '-1 day')`,
+                args: [groupId, req.user.id],
             });
+            if (creado.rowsAffected === 0) return res.status(409).json({ error: "Ese código ya está en uso." });
 
             console.log(`[Groups] ✅ Grupo creado/reactivado: ${groupId}`);
             res.status(201).json({ groupId, active: true });
@@ -74,7 +94,7 @@ export default function groupRoutes(db, verificarToken) {
     });
 
     // ── PATCH /:groupId/state — Actualizar estado (solo líder) ──
-    router.patch("/:groupId/state", async (req, res) => {
+    router.patch("/:groupId/state", soloLider, async (req, res) => {
         try {
             const { momentId, sceneIndex, subtitle } = req.body;
             const updates = [];
@@ -109,7 +129,7 @@ export default function groupRoutes(db, verificarToken) {
     });
 
     // ── DELETE /:groupId — Cerrar grupo (líder) ──
-    router.delete("/:groupId", async (req, res) => {
+    router.delete("/:groupId", soloLider, async (req, res) => {
         try {
             // Limpiar miembros del grupo antes de desactivar
             await db.execute({

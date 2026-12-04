@@ -1,6 +1,7 @@
 import { createContext, useState, useEffect, useCallback, useRef } from "react";
 import { useUI } from "./UIContext";
 import { apiFetch } from "../utils/api";
+import { generateGroupId } from "../utils/generateGroupId";
 
 export const RecorridoContext = createContext(null);
 
@@ -110,7 +111,12 @@ export function RecorridoProvider({ children }) {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ groupId }),
-        }).catch((err) => console.error("[Groups] Error creando grupo:", err.message));
+        })
+            .then((res) => {
+                // El código ya lo usa otro grupo activo: se intenta con uno nuevo
+                if (res.status === 409) setGroupId(generateGroupId());
+            })
+            .catch((err) => console.error("[Groups] Error creando grupo:", err.message));
     }, [groupId, esLider, modo]);
 
     // Función para actualizar el momento Y la escena (El líder escribe en la BD)

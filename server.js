@@ -208,6 +208,7 @@ async function initDB() {
         "ALTER TABLE comentarios_comunidad ADD COLUMN user_email TEXT",
         "ALTER TABLE comentarios_comunidad ADD COLUMN fecha_editado TEXT",
         "ALTER TABLE aportes_comunidad ADD COLUMN fecha_editado TEXT",
+        "ALTER TABLE groups ADD COLUMN leader_id INTEGER",
     ];
     for (const sql of migrations) {
         try { await db.execute(sql); } catch { /* ya existe */ }
