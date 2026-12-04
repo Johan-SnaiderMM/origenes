@@ -7,8 +7,11 @@
 import { Router } from "express";
 import { sinCorreo } from "../utils/privacidad.js";
 
-export default function groupRoutes(db, verificarToken, tokenOpcional) {
+export default function groupRoutes(db, verificarToken) {
     const router = Router();
+
+    // Todo el recorrido en grupo requiere sesión; los invitados no lo tienen disponible.
+    router.use(verificarToken);
 
     // ── POST / — Crear grupo (líder) ──
     router.post("/", async (req, res) => {
@@ -127,10 +130,9 @@ export default function groupRoutes(db, verificarToken, tokenOpcional) {
     });
 
     // ── POST /:groupId/join — Registrar/actualizar heartbeat de un miembro ──
-    router.post("/:groupId/join", tokenOpcional, async (req, res) => {
+    router.post("/:groupId/join", async (req, res) => {
         try {
-            const userEmail = req.user?.email || req.body.userEmail;
-            if (!userEmail) return res.status(400).json({ error: "userEmail requerido." });
+            const userEmail = req.user.email;
 
             // Upsert: registrar nuevo miembro o actualizar heartbeat
             await db.execute({
@@ -175,7 +177,7 @@ export default function groupRoutes(db, verificarToken, tokenOpcional) {
     // ── POST /:groupId/reactions — Enviar reacción ──
     const ALLOWED_EMOJIS = ["🤯", "❤️", "🤔", "👏", "😂", "🔥"];
 
-    router.post("/:groupId/reactions", verificarToken, async (req, res) => {
+    router.post("/:groupId/reactions", async (req, res) => {
         try {
             const userEmail = req.user.email;
             const { emoji } = req.body || {};
@@ -195,7 +197,7 @@ export default function groupRoutes(db, verificarToken, tokenOpcional) {
     });
 
     // ── GET /:groupId/reactions?since=TIMESTAMP — Poll reacciones recientes ──
-    router.get("/:groupId/reactions", tokenOpcional, async (req, res) => {
+    router.get("/:groupId/reactions", async (req, res) => {
         try {
             const since = req.query.since || new Date(Date.now() - 10000).toISOString();
 
@@ -206,7 +208,7 @@ export default function groupRoutes(db, verificarToken, tokenOpcional) {
                 args: [req.params.groupId, since],
             });
 
-            res.json(result.rows.map((fila) => sinCorreo(fila, req.user?.email)));
+            res.json(result.rows.map((fila) => sinCorreo(fila, req.user.email)));
         } catch (err) {
             console.error("[Groups] Get reactions error:", err.message);
             res.status(500).json({ error: "Error al obtener reacciones." });

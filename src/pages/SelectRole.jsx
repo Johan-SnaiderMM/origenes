@@ -5,7 +5,7 @@ import { useUI } from "../context/UIContext";
 import { generateGroupId } from "../utils/generateGroupId";
 import { apiFetch } from "../utils/api";
 import { useState, useEffect } from "react";
-import { isGuest } from "../utils/session";
+import { clearSession, isGuest } from "../utils/session";
 import Navbar from "../components/Navbar";
 import "../styles/selectRole.css";
 import "../styles/footer.css";
@@ -19,7 +19,18 @@ export default function SelectRole() {
 
   // El recorrido en grupo escribe en la base de datos: no está disponible para invitados.
   useEffect(() => {
-    if (isGuest()) navigate("/");
+    if (isGuest()) {
+      navigate("/");
+      return;
+    }
+    // Los grupos piden sesión: si venció, hay que volver a entrar antes de crear o unirse.
+    apiFetch("/api/auth/yo")
+      .then((res) => {
+        if (res.status !== 401 && res.status !== 403) return;
+        clearSession();
+        navigate("/login");
+      })
+      .catch(() => {});
   }, [navigate]);
 
   const handleBack = () => {

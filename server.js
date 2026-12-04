@@ -255,7 +255,7 @@ app.use("/api/momentos", momentosRoutes(db, verificarToken));
 // =====================================================
 // 🌐 RUTAS DE EXPLORACIÓN EN GRUPO (REST Polling)
 // =====================================================
-app.use("/api/groups", groupRoutes(db, verificarToken, tokenOpcional));
+app.use("/api/groups", groupRoutes(db, verificarToken));
 
 // =====================================================
 // 🎙️ ENDPOINT DE NARRACIÓN (Existente)
