@@ -16,7 +16,7 @@ Al unificar la historia con experiencias interactivas avanzadas, **Orígenes** s
     *   **Cargas Premium:** Experiencia premium de carga de escenas con *preview* borroso de fondo, anillo de progreso SVG dinámico y transiciones de opacidad sumamente fluidas.
     *   **Modelos 3D:** Integración con `@google/model-viewer` y Three.js para interactuar con objetos tridimensionales históricos directamente desde el navegador.
 *   **🧠 Inteligencia Artificial Narrativa ("Aruma"):**
-    *   La avatar historiadora cobra vida mediante **Llama 3.3 70B** (a través de la API de Groq) ofreciendo respuestas cálidas, humanas y con profundo conocimiento de Urabá.
+    *   La avatar historiadora cobra vida mediante **GPT-OSS 120B** (a través de la API de Groq) ofreciendo respuestas cálidas, humanas y con profundo conocimiento de Urabá.
     *   **Mini-RAG (Contexto Dinámico):** Inyección automática en tiempo real de los datos del momento histórico visualizado en el *System Prompt* del servidor, previniendo alucinaciones.
     *   **Síntesis de Voz Neuronal (Azure TTS):** Integración con *Azure Cognitive Services* (`es-CO-SalomeNeural` y `en-US-JennyNeural`) para generar voz de calidad humana en tiempo real.
     *   **Optimización Móvil:** Reducción de un **75%** en el peso de los audios mediante configuración a 32kbps y MP3 de alta fidelidad. Cuenta con degradación elegante (*graceful degradation*) si el servicio de voz está inaccesible.
@@ -45,7 +45,7 @@ Al unificar la historia con experiencias interactivas avanzadas, **Orígenes** s
 ### Backend (Full-Stack & Serverless)
 *   **Runtime:** Node.js (Express) preparado para despliegue local o como **Serverless Functions en Vercel**.
 *   **Base de Datos:** **Turso Cloud** (base de datos relacional serverless basada en LibSQL/SQLite) alojada sobre infraestructura de AWS.
-*   **IA & NLP:** Groq API (Llama 3.3 70B Versatile).
+*   **IA & NLP:** Groq API (GPT-OSS 120B).
 *   **Servicios Cloud & Hosting:**
     *   **Vercel:** Hosting y funciones serverless del backend (`/api/*`).
     *   **Microsoft Azure Cognitive Services:** Síntesis de voz neuronal de baja latencia.

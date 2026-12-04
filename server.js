@@ -361,7 +361,8 @@ Cuando el usuario pregunte sobre "esto", "eso", "este momento", "en qué año", 
             },
             signal: controller.signal,
             body: JSON.stringify({
-                model: "llama-3.3-70b-versatile",
+                // Groq retira modelos de vez en cuando: GROQ_MODEL permite cambiarlo sin tocar código
+                model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
                 messages: [
                     { role: "system", content: systemPrompt },
                     // Reinyectar historial para mantener contexto conversacional
@@ -372,7 +373,10 @@ Cuando el usuario pregunte sobre "esto", "eso", "este momento", "en qué año", 
                     { role: "user", content: pregunta },
                 ],
                 temperature: 0.4,
-                max_tokens: 250,
+                // Es un modelo que razona: ese razonamiento gasta tokens y no debe llegar a la respuesta
+                reasoning_effort: "low",
+                include_reasoning: false,
+                max_completion_tokens: 1024,
             }),
         });
 
@@ -384,7 +388,8 @@ Cuando el usuario pregunte sobre "esto", "eso", "este momento", "en qué año", 
         }
 
         const groqData = await groqRes.json();
-        textoAruma = groqData.choices[0].message.content;
+        textoAruma = groqData.choices[0].message.content?.trim();
+        if (!textoAruma) throw new Error("Groq devolvió una respuesta vacía");
 
     } catch (groqError) {
         console.error("[Aruma] Error en Groq:", groqError.message);
