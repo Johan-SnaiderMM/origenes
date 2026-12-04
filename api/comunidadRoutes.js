@@ -5,20 +5,7 @@
 // =====================================================
 import { Router } from "express";
 import { sinCorreo } from "../utils/privacidad.js";
-
-// ── Matriz de Administradores ──
-const ADMIN_EMAILS = [
-    'admin1@example.com',
-    'admin2@example.com',
-    'admin3@example.com',
-    'admin4@example.com',
-    'admin5@example.com',
-    'admin6@example.com',
-];
-
-function isAdmin(email) {
-    return email && ADMIN_EMAILS.includes(email.toLowerCase().trim());
-}
+import { isAdmin } from "../utils/admin.js";
 
 export default function comunidadRoutes(db, verificarToken, tokenOpcional) {
     const router = Router();

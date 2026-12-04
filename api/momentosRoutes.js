@@ -5,6 +5,7 @@
 // =====================================================
 import { Router } from "express";
 import { sinCorreoAdmin } from "../utils/privacidad.js";
+import { soloAdmin } from "../utils/admin.js";
 
 export default function momentosRoutes(db, verificarToken) {
     const router = Router();
@@ -56,7 +57,7 @@ export default function momentosRoutes(db, verificarToken) {
     });
 
     // ── 3. POST /api/momentos — Crear un nuevo momento con escenas ──
-    router.post("/", verificarToken, async (req, res) => {
+    router.post("/", verificarToken, soloAdmin, async (req, res) => {
         const { titulo, admin_email, lat, lng, periodo_inicio, periodo_fin, escenas } = req.body;
 
         if (!titulo?.trim()) {
@@ -92,7 +93,7 @@ export default function momentosRoutes(db, verificarToken) {
     });
 
     // ── 4. PUT /api/momentos/:id — Actualizar momento y reemplazar escenas ──
-    router.put("/:id", verificarToken, async (req, res) => {
+    router.put("/:id", verificarToken, soloAdmin, async (req, res) => {
         const { titulo, lat, lng, periodo_inicio, periodo_fin, escenas } = req.body;
         const id = req.params.id;
 
@@ -130,7 +131,7 @@ export default function momentosRoutes(db, verificarToken) {
     });
 
     // ── 5. DELETE /api/momentos/:id — Eliminar (escenas por CASCADE) ──
-    router.delete("/:id", verificarToken, async (req, res) => {
+    router.delete("/:id", verificarToken, soloAdmin, async (req, res) => {
         try {
             const result = await db.execute({
                 sql: "DELETE FROM momentos_historicos WHERE id = ?",
