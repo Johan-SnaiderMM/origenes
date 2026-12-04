@@ -47,7 +47,7 @@ function Comentario({
     const isOP = comment.autor !== "Anónimo" && comment.autor === postAutor;
     const canReply = depth < 1 && !isGuest();
     // El usuario es el autor si su email coincide con el email del comentario
-    const isOwnComment = userEmail && comment.user_email && comment.user_email.toLowerCase() === userEmail.toLowerCase();
+    const isOwnComment = Boolean(userEmail) && comment.es_propio === true;
 
     const handleSaveEdit = async () => {
         if (!editText.trim() || editSaving) return;

@@ -5,6 +5,7 @@
 // Los seguidores lo leen vía GET cada ~2 segundos.
 // =====================================================
 import { Router } from "express";
+import { sinCorreo } from "../utils/privacidad.js";
 
 export default function groupRoutes(db, verificarToken, tokenOpcional) {
     const router = Router();
@@ -194,7 +195,7 @@ export default function groupRoutes(db, verificarToken, tokenOpcional) {
     });
 
     // ── GET /:groupId/reactions?since=TIMESTAMP — Poll reacciones recientes ──
-    router.get("/:groupId/reactions", async (req, res) => {
+    router.get("/:groupId/reactions", tokenOpcional, async (req, res) => {
         try {
             const since = req.query.since || new Date(Date.now() - 10000).toISOString();
 
@@ -205,7 +206,7 @@ export default function groupRoutes(db, verificarToken, tokenOpcional) {
                 args: [req.params.groupId, since],
             });
 
-            res.json(result.rows);
+            res.json(result.rows.map((fila) => sinCorreo(fila, req.user?.email)));
         } catch (err) {
             console.error("[Groups] Get reactions error:", err.message);
             res.status(500).json({ error: "Error al obtener reacciones." });

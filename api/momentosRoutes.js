@@ -4,6 +4,7 @@
 // Regla de negocio: periodo_fin vacío → "Actualidad"
 // =====================================================
 import { Router } from "express";
+import { sinCorreoAdmin } from "../utils/privacidad.js";
 
 export default function momentosRoutes(db, verificarToken) {
     const router = Router();
@@ -20,7 +21,7 @@ export default function momentosRoutes(db, verificarToken) {
             );
 
             const resultado = momentosResult.rows.map(m => ({
-                ...m,
+                ...sinCorreoAdmin(m),
                 escenas: escenasResult.rows.filter(e => e.momento_id === m.id),
             }));
 
@@ -47,7 +48,7 @@ export default function momentosRoutes(db, verificarToken) {
                 args: [momento.id],
             });
 
-            res.json({ ...momento, escenas: escenasResult.rows });
+            res.json({ ...sinCorreoAdmin(momento), escenas: escenasResult.rows });
         } catch (err) {
             console.error("[Momentos] GET /:id error:", err.message);
             res.status(500).json({ error: "Error al obtener momento." });

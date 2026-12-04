@@ -4,6 +4,7 @@
 // Features: RBAC admin, pivot likes, moderación, búsqueda
 // =====================================================
 import { Router } from "express";
+import { sinCorreo } from "../utils/privacidad.js";
 
 // ── Matriz de Administradores ──
 const ADMIN_EMAILS = [
@@ -72,7 +73,7 @@ export default function comunidadRoutes(db, verificarToken, tokenOpcional) {
                 }
 
                 postsWithMeta.push({
-                    ...post,
+                    ...sinCorreo(post, userEmail),
                     likes: likesResult.rows[0].count,
                     comment_count: commentResult.rows[0].count,
                     user_has_liked: userHasLiked,
@@ -105,7 +106,7 @@ export default function comunidadRoutes(db, verificarToken, tokenOpcional) {
             res.status(201).json({
                 id: Number(result.lastInsertRowid), autor: autor?.trim() || "Anónimo",
                 texto_relato: texto_relato.trim(), imagen_url: imagen_url || null,
-                likes: 0, comment_count: 0, estado: "visible",
+                likes: 0, comment_count: 0, estado: "visible", es_propio: true,
                 user_has_liked: false, fecha_creacion: new Date().toISOString(),
             });
         } catch (err) {
@@ -184,7 +185,7 @@ export default function comunidadRoutes(db, verificarToken, tokenOpcional) {
                 }
 
                 withMeta.push({
-                    ...c,
+                    ...sinCorreo(c, userEmail),
                     likes: likesResult.rows[0].count,
                     user_has_liked: userHasLiked,
                 });
@@ -217,7 +218,7 @@ export default function comunidadRoutes(db, verificarToken, tokenOpcional) {
             res.status(201).json({
                 id: Number(result.lastInsertRowid), post_id: Number(postId), parent_id: parent_id || null,
                 autor: autor?.trim() || "Anónimo", texto_comentario: texto_comentario.trim(),
-                imagen_url: imagen_url || null, likes: 0, estado: "visible",
+                imagen_url: imagen_url || null, likes: 0, estado: "visible", es_propio: true,
                 user_has_liked: false, fecha_creacion: new Date().toISOString(),
             });
 

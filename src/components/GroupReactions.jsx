@@ -58,7 +58,7 @@ export default function GroupReactions() {
                     lastPollRef.current = new Date().toISOString();
 
                     // Show others' reactions (filter out own)
-                    const others = reactions.filter((r) => r.user_email !== userEmail);
+                    const others = reactions.filter((r) => !r.es_propio);
                     for (const r of others) {
                         const id = ++idCounter.current;
                         setFloatingEmojis((prev) => [

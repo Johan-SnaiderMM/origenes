@@ -414,8 +414,7 @@ export default function Comunidad() {
                 ) : (
                     <div className="comunidad-feed">
                         {posts.map((post) => {
-                            const isOwnPost = userEmail && post.user_email &&
-                                post.user_email.toLowerCase() === userEmail.toLowerCase();
+                            const isOwnPost = Boolean(userEmail) && post.es_propio === true;
                             return (
                             <article key={post.id} className={`comunidad-card ${post.estado === "oculto" ? "comunidad-card--oculto" : ""}`}>
                                 <div className="comunidad-card__header">
