@@ -16,21 +16,12 @@ import ConfirmModal from "../components/ConfirmModal";
 import ThemeToggle from "../components/ThemeToggle";
 import { useLanguage } from "../context/LanguageContext";
 import { apiFetch } from "../utils/api";
+import { useEsAdmin } from "../hooks/useEsAdmin";
 import "../styles/creadorEscenas.css";
 
 // ── Cloudinary Config (Unsigned Upload) ──
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "djzrwc0hn";
 const UPLOAD_PRESET = "origenes_escenas";
-
-// ── Lista de administradores autorizados ──
-const ADMIN_EMAILS = [
-    "admin1@example.com",
-    "admin2@example.com",
-    "admin3@example.com",
-    "admin4@example.com",
-    "admin5@example.com",
-    "admin6@example.com",
-];
 
 // ── Factoría de escena vacía ──
 const crearEscenaVacia = () => ({
@@ -47,7 +38,7 @@ export default function CreadorEscenas() {
     const { t, lang, toggleLang } = useLanguage();
     const userEmail = (localStorage.getItem("userEmail") || "").toLowerCase().trim();
     const userName = localStorage.getItem("userName") || "";
-    const isAdmin = ADMIN_EMAILS.includes(userEmail);
+    const { esAdmin, sesionVencida } = useEsAdmin();
 
     // ── State: Lista de momentos existentes ──
     const [momentos, setMomentos] = useState([]);
@@ -75,11 +66,17 @@ export default function CreadorEscenas() {
 
     // ── RBAC Guard ──
     useEffect(() => {
-        if (!isAdmin) return;
+        if (!sesionVencida) return;
+        localStorage.removeItem("authToken");
+        navigate("/login");
+    }, [sesionVencida, navigate]);
+
+    useEffect(() => {
+        if (!esAdmin) return;
         const token = localStorage.getItem("authToken");
         if (!token) { navigate("/login"); return; }
         cargarMomentos();
-    }, [isAdmin]);
+    }, [esAdmin]);
 
     // ══════════════════════════════════════
     //  API CALLS
@@ -327,7 +324,9 @@ export default function CreadorEscenas() {
     //  RBAC: Acceso Denegado
     // ══════════════════════════════════════
 
-    if (!isAdmin) {
+    if (esAdmin === null) return null;
+
+    if (!esAdmin) {
         return (
             <div className="creador-denied">
                 <Shield size={64} className="denied-icon" />

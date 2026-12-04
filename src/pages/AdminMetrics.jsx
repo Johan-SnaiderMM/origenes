@@ -1,30 +1,27 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../utils/api";
+import { useEsAdmin } from "../hooks/useEsAdmin";
 import { useLanguage } from "../context/LanguageContext";
 import Navbar from "../components/Navbar";
 import "../styles/adminMetrics.css";
 
-const ADMIN_EMAILS = [
-    "admin3@example.com",
-    "admin1@example.com",
-    "admin2@example.com",
-    "admin4@example.com",
-    "admin5@example.com",
-    "admin6@example.com",
-];
-
 export default function AdminMetrics() {
     const navigate = useNavigate();
     const { t } = useLanguage();
-    const userEmail = (localStorage.getItem("userEmail") || "").trim().toLowerCase();
-    const isAdmin = ADMIN_EMAILS.includes(userEmail);
+    const { esAdmin, sesionVencida } = useEsAdmin();
     const [metrics, setMetrics] = useState(null);
     const [audit, setAudit] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        if (!isAdmin) { navigate("/"); return; }
+        if (sesionVencida) {
+            localStorage.removeItem("authToken");
+            navigate("/login");
+            return;
+        }
+        if (esAdmin === null) return;
+        if (!esAdmin) { navigate("/"); return; }
 
         const token = localStorage.getItem("authToken");
         if (!token) { navigate("/login"); return; }
@@ -52,9 +49,9 @@ export default function AdminMetrics() {
             }
         };
         fetchData();
-    }, [isAdmin, navigate]);
+    }, [esAdmin, sesionVencida, navigate]);
 
-    if (!isAdmin) return null;
+    if (!esAdmin) return null;
 
     const statCards = metrics ? [
         { label: t('admin_metrics.users'), value: metrics.totalUsers, emoji: "👥", color: "#3b82f6" },

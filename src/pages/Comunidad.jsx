@@ -14,6 +14,7 @@ import HiloComentarios from "../components/HiloComentarios";
 import ConfirmModal from "../components/ConfirmModal";
 import ReportModal from "../components/ReportModal";
 import { apiFetch } from "../utils/api";
+import { useEsAdmin } from "../hooks/useEsAdmin";
 import { useLanguage } from "../context/LanguageContext";
 import { isGuest } from "../utils/session";
 import "../styles/comunidad.css";
@@ -21,12 +22,6 @@ import "../styles/comunidad.css";
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "djzrwc0hn";
 const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || "origenes_sugerencias";
 const CLOUDINARY_URL = `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`;
-
-const ADMIN_EMAILS = [
-    'admin1@example.com', 'admin2@example.com',
-    'admin3@example.com', 'admin4@example.com',
-    'admin5@example.com', 'admin6@example.com',
-];
 
 export default function Comunidad() {
     const navigate = useNavigate();
@@ -37,7 +32,7 @@ export default function Comunidad() {
     // ── Identidad del usuario (reactivo para detectar login sin recargar) ──
     const [userEmail, setUserEmail] = useState(() => localStorage.getItem("userEmail") || "");
     const [userName, setUserName] = useState(() => localStorage.getItem("userName") || "");
-    const isAdminUser = ADMIN_EMAILS.includes(userEmail.toLowerCase().trim());
+    const isAdminUser = useEsAdmin().esAdmin === true;
 
     useEffect(() => {
         const sync = () => {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../utils/api";
+import { useEsAdmin } from "../hooks/useEsAdmin";
 import Navbar from "../components/Navbar";
 import FormularioSugerencias from "../components/FormularioSugerencias";
 import { unlockAudio } from "../audio/audioController";
@@ -14,24 +15,13 @@ import "../styles/mapView.css";
 import "../styles/footer.css";
 import "../styles/formularioSugerencias.css";
 
-// ── Lista de administradores autorizados ──
-const ADMIN_EMAILS = [
-    "admin3@example.com",
-    "admin1@example.com",
-    "admin2@example.com",
-    "admin4@example.com",
-    "admin5@example.com",
-    "admin6@example.com",
-];
-
 export default function MapView() {
   const { groupId, esLider, modo, currentMomentId, participantes, setGroupId, cerrarGrupo } = useRecorrido();
   const { showConfirm } = useUI();
   const { t, lang } = useLanguage();
   const navigate = useNavigate();
   const [showSugerencias, setShowSugerencias] = useState(false);
-  const userEmail = (localStorage.getItem("userEmail") || "").trim().toLowerCase();
-  const isAdmin = ADMIN_EMAILS.includes(userEmail);
+  const { esAdmin } = useEsAdmin();
 
   // ── Selección dinámica de hitos según idioma ──
   const hitos = lang === 'en' ? hitosEN : hitosES;
@@ -215,7 +205,7 @@ export default function MapView() {
       </footer>
 
       {/* 📝 FAB: Admin → Gestionar Historia / User → Sugerir momento */}
-      {isAdmin ? (
+      {esAdmin === null ? null : esAdmin ? (
         <button
           className="fab-sugerencia fab-sugerencia--admin"
           onClick={() => navigate("/creador")}

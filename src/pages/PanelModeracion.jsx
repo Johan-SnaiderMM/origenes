@@ -14,23 +14,13 @@ import ConfirmModal from "../components/ConfirmModal";
 import ThemeToggle from "../components/ThemeToggle";
 import { useLanguage } from "../context/LanguageContext";
 import { apiFetch } from "../utils/api";
+import { useEsAdmin } from "../hooks/useEsAdmin";
 import "../styles/panelModeracion.css";
-
-// ── Lista de administradores autorizados ──
-const ADMIN_EMAILS = [
-    "admin3@example.com",
-    "admin1@example.com",
-    "admin2@example.com",
-    "admin4@example.com",
-    "admin5@example.com",
-    "admin6@example.com",
-];
 
 export default function PanelModeracion() {
     const navigate = useNavigate();
     const { t, lang, toggleLang } = useLanguage();
-    const userEmail = (localStorage.getItem("userEmail") || "").trim().toLowerCase();
-    const isAdmin = ADMIN_EMAILS.includes(userEmail);
+    const { esAdmin, sesionVencida } = useEsAdmin();
 
     // ── State ──
     const [reportes, setReportes] = useState([]);
@@ -46,11 +36,17 @@ export default function PanelModeracion() {
 
     // ── RBAC Guard ──
     useEffect(() => {
-        if (!isAdmin) return;
+        if (!sesionVencida) return;
+        localStorage.removeItem("authToken");
+        navigate("/login");
+    }, [sesionVencida, navigate]);
+
+    useEffect(() => {
+        if (!esAdmin) return;
         const token = localStorage.getItem("authToken");
         if (!token) { navigate("/login"); return; }
         cargarReportes();
-    }, [isAdmin]);
+    }, [esAdmin]);
 
     // ══════════════════════════════════════
     //  API CALLS
@@ -176,7 +172,9 @@ export default function PanelModeracion() {
     //  RBAC: Acceso Denegado
     // ══════════════════════════════════════
 
-    if (!isAdmin) {
+    if (esAdmin === null) return null;
+
+    if (!esAdmin) {
         return (
             <div className="moderacion-denied">
                 <ShieldAlert size={64} className="denied-icon" />

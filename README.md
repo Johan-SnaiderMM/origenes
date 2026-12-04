@@ -116,7 +116,7 @@ VITE_CLOUDINARY_UPLOAD_PRESET=tu_cloudinary_upload_preset
 VITE_SOCKET_URL=http://localhost:3000
 ```
 
-Hay un [`.env.example`](.env.example) con todas las variables. **Administradores:** las listas `ADMIN_EMAILS` de `utils/admin.js` y de las páginas del panel traen correos de ejemplo (`admin1@example.com`, ...). Cámbialos por los tuyos para entrar al panel.
+Hay un [`.env.example`](.env.example) con todas las variables. **Administradores:** la lista `ADMIN_EMAILS` de `utils/admin.js` trae correos de ejemplo (`admin1@example.com`, ...). Cámbialos por los tuyos para entrar al panel.
 
 ### 2. Instalación de Dependencias
 ```bash

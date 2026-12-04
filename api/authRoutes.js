@@ -7,9 +7,16 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import { enviarCorreoVerificacion } from "../utils/mailer.js";
+import { isAdmin } from "../utils/admin.js";
 
-export default function authRoutes(db) {
+export default function authRoutes(db, verificarToken) {
     const router = Router();
+
+    // GET /api/auth/yo — qué puede hacer la cuenta que consulta
+    router.get("/yo", verificarToken, (req, res) => {
+        res.set("Cache-Control", "no-store");
+        res.json({ es_admin: isAdmin(req.user.email) });
+    });
 
     // ─────────────────────────────────────────────────
     // POST /api/auth/register
